@@ -1,0 +1,20 @@
+BIZBOOST SA v2.8.0 — GITHUB BROWSER UPLOAD
+
+This archive contains the complete application source at repository-root level.
+It intentionally excludes .git, node_modules, dist, local .env secrets, Neon local config, and backups.
+
+UPLOAD STEPS
+1. Extract this ZIP on your computer.
+2. Open https://github.com/emmarentia299/BizBoost-SA
+3. Confirm the branch selector shows main.
+4. If the repository currently contains old frontend-only files, do not delete the repository. Use Add file > Upload files.
+5. Open the extracted folder and select its CONTENTS (including hidden .gitignore and .env.example), then drag the files into the GitHub upload area. The project files must land at the repository root; do not upload the containing folder as a nested directory.
+6. Wait for upload, enter commit message: BizBoost SA v2.8.0 - Complete frontend and backend source
+7. Choose Commit directly to the main branch, then click Commit changes.
+8. Verify that package.json, server/, client/, render.yaml and netlify.toml appear at the repository root.
+
+IMPORTANT
+- GitHub does not unpack ZIP files. Extract first, then upload the extracted files.
+- Do NOT upload .env, .neon, node_modules, dist, .git, or any backup files. They are not included here.
+- GitHub's browser uploader has per-file and batch limits. This source package has fewer than 100 files and no oversized individual source files.
+- Keep existing repository settings and the live Netlify site unchanged.

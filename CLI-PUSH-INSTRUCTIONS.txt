@@ -1,0 +1,58 @@
+BIZBOOST SA v2.8.0 — WINDOWS CMD DEPLOYMENT
+
+PROJECT
+C:\Work\BizboostSA\BizBoostSA_Netlify_Production_v2.7.0\BizBoostSA_Independent
+
+1) BACK UP AND APPLY THE UPDATE
+- Keep a backup of your current project folder.
+- Extract BizBoostSA_Netlify_Production_v2.8.0.zip into the PARENT folder, allowing files in BizBoostSA_Independent to be overwritten.
+- The archive intentionally excludes .env, .neon, node_modules, dist, local database files and Git metadata. Your local .env and Git remote are not replaced.
+
+2) INSTALL AND CHECK
+Open CMD in the project folder and run:
+
+npm install
+npm run check
+npm run build
+
+3) CONFIGURE THE API PROXY (ONCE, OR WHEN THE RENDER API URL CHANGES)
+Run:
+
+node scripts\configure-netlify.mjs
+
+Paste the Render API origin only, for example https://bizboost-sa-api.onrender.com.
+Do not enter /api or any path. This backs up netlify.toml before changing it.
+
+4) PUSH THE API SOURCE TO THE EXISTING GIT REMOTE
+Run:
+
+git status --short
+git add -A
+git status --short
+git commit -m "BizBoost SA v2.8.0 Neon PostgreSQL production migration"
+git push origin main
+
+If your deployment branch is not named main, push your actual connected branch instead. Confirm .env, .neon, database files and credentials are NOT listed for commit. Render must be connected to this repository/branch and configured with DATABASE_URL, JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD (initial admin creation only), APP_ORIGIN=https://bizboost-sa.online and NODE_ENV=production.
+
+5) DEPLOY FRONTEND TO THE EXISTING NETLIFY SITE
+After the Render API is deployed and /api/health reports database connected, run:
+
+NETLIFY-ONE-CLICK.cmd
+
+This deploys to the existing site ID 9ff8b833-6227-4341-9939-8895d65a65ad. It does not log out, switch accounts or create a new site.
+
+For future frontend updates, run:
+
+DEPLOY-UPDATE.cmd
+
+6) VERIFY
+Open:
+https://bizboost-sa.online/api/health
+
+Expected response includes: "ok":true and "database":"connected".
+Then test register/login/logout, community listings, business listings, contact form, partner application, dashboard and administrator functions.
+
+IMPORTANT
+- Neon connection strings and JWT secrets belong only in Render environment settings. Never commit or paste them.
+- The first startup creates the Neon schema and demo data. No existing SQLite/Base44 user data is imported by this release. If your existing local SQLite database contains real records, stop before switching production and arrange a data migration/backup first.
+- Do not run a destructive reset or delete the existing Neon branch.
